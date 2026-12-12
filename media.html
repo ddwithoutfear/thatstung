@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media — ThatStung!</title>
+  <meta name="description" content="YouTube channel @zezuschrist — Kyle Johnson (ZomBee). Concert footage and more.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">That<span>Stung</span>!</a>
+      <button class="menu-toggle" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="art.html">Artwork</a></li>
+        <li><a href="writing.html">Writing</a></li>
+        <li><a href="media.html" class="active">Media</a></li>
+        <li><a href="links.html">Links</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">Media</h1>
+    <p class="lead">
+      Kyle Johnson (ZomBee) on YouTube — <a href="https://www.youtube.com/@zezuschrist" target="_blank" rel="noopener">@zezuschrist</a>.
+      Live concert footage, personal clips, and whatever else makes it onto the channel.
+    </p>
+
+    <section class="section">
+      <div class="card" style="margin-bottom:2rem;">
+        <h3 style="margin-bottom:0.5rem;">Channel</h3>
+        <p class="muted" style="margin-bottom:1rem;">
+          ~75 subscribers · 700+ videos · Links back to thatstung.com
+        </p>
+        <a href="https://www.youtube.com/@zezuschrist" class="btn btn-solid" target="_blank" rel="noopener">Open YouTube Channel →</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Featured / Recent</h2>
+      <p class="muted mb-2">
+        Embeds below use public YouTube links. Replace the video IDs with your preferred uploads once you know the exact URLs.
+        Until then the cards link out to the channel.
+      </p>
+
+      <div class="video-grid">
+        <article class="video-card">
+          <div class="placeholder-art" style="aspect-ratio:16/9; border-bottom:1px solid var(--border);">
+            Marilyn Manson — Live @ Xfinity<br>Tourniquet · Aug 2026
+          </div>
+          <div class="info">
+            <h3>Marilyn Manson — Live @ Xfinity (Tourniquet)</h3>
+            <p>Aug 2026 · Concert footage</p>
+            <a href="https://www.youtube.com/@zezuschrist/videos" target="_blank" rel="noopener" class="btn" style="margin-top:0.75rem; font-size:0.8rem;">Watch on YouTube</a>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <div class="placeholder-art" style="aspect-ratio:16/9; border-bottom:1px solid var(--border);">
+            Marilyn Manson — Live @ Xfinity<br>Front view · Aug 2026
+          </div>
+          <div class="info">
+            <h3>Marilyn Manson — Live @ Xfinity (Front)</h3>
+            <p>Aug 2026 · Concert footage</p>
+            <a href="https://www.youtube.com/@zezuschrist/videos" target="_blank" rel="noopener" class="btn" style="margin-top:0.75rem; font-size:0.8rem;">Watch on YouTube</a>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <div class="placeholder-art" style="aspect-ratio:16/9; border-bottom:1px solid var(--border);">
+            More from the channel<br>Add preferred video IDs
+          </div>
+          <div class="info">
+            <h3>More from the channel</h3>
+            <p>Browse the full upload history on YouTube</p>
+            <a href="https://www.youtube.com/@zezuschrist/videos" target="_blank" rel="noopener" class="btn" style="margin-top:0.75rem; font-size:0.8rem;">All Videos</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">How to Embed a Specific Video</h2>
+      <div class="card">
+        <p class="muted" style="margin-bottom:0.75rem;">
+          Replace a placeholder with a real embed like this:
+        </p>
+        <pre style="background:#0a0a0b; padding:1rem; overflow-x:auto; font-size:0.85rem; border:1px solid var(--border); color:var(--text-muted);">
+&lt;iframe 
+  src="https://www.youtube.com/embed/VIDEO_ID" 
+  title="Video title"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+  allowfullscreen&gt;
+&lt;/iframe&gt;</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="copyright">© Kyle Johnson (ZomBee / Richard Cranium) — ThatStung!</div>
+      <div class="footer-links">
+        <a href="https://www.youtube.com/@zezuschrist" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.deviantart.com/xxburningflagxx" target="_blank" rel="noopener">DeviantArt</a>
+        <a href="https://www.facebook.com/kingzombee" target="_blank" rel="noopener">Facebook</a>
+        <a href="mailto:kyle@apisstudios.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
