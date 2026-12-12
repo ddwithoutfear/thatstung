@@ -1,70 +1,43 @@
-# ThatStung! — Static Site (GitHub Pages ready)
+# ThatStung! — Static Site (GitHub Pages)
 
-Personal site for **Kyle Johnson** (ZomBee / Richard Cranium / xxburningflagxx).
-
-Replaces the previous WordPress / thatstung.com presence with a clean, dark, multi-page static site that consolidates:
-
-- **About** — bio & stance
-- **Artwork** — gallery (with placeholders + link to DeviantArt)
-- **Writing** — rants, prompts, Apis Studios notes
-- **Media** — YouTube (@zezuschrist)
-- **Links** — all external profiles
+Personal site for **Kyle Johnson** / pen name **Norman Clature** (ZomBee, xxburningflagxx).
 
 ## Pages
 
-| File | Purpose |
+| Page | Purpose |
 |------|---------|
-| `index.html` | Home / landing |
-| `about.html` | Bio & contact |
-| `art.html` | Artwork gallery |
-| `writing.html` | Writing / rants index |
-| `media.html` | YouTube / media |
-| `links.html` | External links |
-| `css/style.css` | Dark “venom” theme |
-| `js/main.js` | Mobile menu helper |
-| `art/` | Drop your image files here |
+| `index.html` | News / main — posts brought over from the old ThatStung archive |
+| `about.html` | Bio, logo slot, pen name (clickable), all social links |
+| `art.html` | Highlighted art pieces + link to full DeviantArt gallery |
+| `writing.html` | Stories, essays, screenplays, non-fiction, reviews |
+| `fakenews.html` | Fake News series — YouTube embeds / playlist |
+| `events.html` | Event history gallery (concerts promoted) |
+| `liveshows.html` | Highlighted live shows + playlist links |
+| `music.html` | Discography, tracklists, bonus tracks |
+| `shop.html` | Coming Soon |
+| `posts/` | Individual news / archive posts |
 
-## How to host on GitHub Pages
+## Changes from previous version
 
-1. Create a new repository on GitHub (e.g. `thatstung` or `username.github.io`).
-2. Upload / push the entire contents of this folder to the **root** of the repository (or into a `docs/` folder if you prefer).
-3. In the repo **Settings → Pages**:
-   - Source: Deploy from a branch
-   - Branch: `main` (or `master`)
-   - Folder: `/ (root)` (or `/docs` if you used that)
-4. Save. After a minute or two the site will be live at:
-   - `https://<your-username>.github.io/<repo-name>/`  
-   or  
-   - `https://<your-username>.github.io/` if the repo is named `<username>.github.io`.
+- Pen name **Richard Cranium** fully replaced with **Norman Clature**
+- New sections: Fake News, Event History, Live Shows, Music, Shop
+- About page has logo placeholder + clickable pen name + social grid
+- News page includes migrated post titles from the original site
+- Writing page populated with essay / story / screenplay / non-fiction descriptions from the old Writings page
 
-## Custom domain (thatstung.com)
+## How to customize
 
-1. In the GitHub Pages settings, add the custom domain `thatstung.com` (and optionally `www.thatstung.com`).
-2. At your domain registrar / Cloudflare, create DNS records:
-   - `A` records pointing to GitHub’s IPs, **or**
-   - a `CNAME` for `www` pointing to `<username>.github.io`
-3. Enable “Enforce HTTPS” once the certificate is issued.
-4. Remove or update the old Cloudflare Page Rules / WordPress origin so traffic goes to GitHub Pages.
+1. **Logo** — Replace the circle on `about.html` with your logo image.
+2. **Art** — Put files in `art/` and swap the placeholder divs for `<img>` tags.
+3. **Fake News / Live Shows** — Paste YouTube embed iframes or update the playlist URLs.
+4. **Events** — Add flyer/photo images and captions.
+5. **Music** — Edit the album blocks with real titles, years, and tracklists. Link bonus tracks or external players.
+6. **Posts** — Paste full text into the files under `posts/`.
 
-## Adding your own art
+## Host on GitHub Pages
 
-1. Put image files (JPG/PNG/WebP) into the `art/` folder.
-2. In `art.html`, replace each `.placeholder-art` block with something like:
+1. Create a repo and push this folder to the root (or `docs/`).
+2. Settings → Pages → Deploy from branch → `main` / root.
+3. Optional: point `thatstung.com` at the Pages URL (see GitHub custom domain docs).
 
-```html
-<img src="art/your-filename.jpg" alt="Title of the piece">
-```
-
-3. Update the captions.
-
-## Adding writing
-
-Create individual HTML files (copy the structure of any existing page) under a `posts/` folder, then link them from `writing.html`.
-
-## Source material scanned
-
-- **thatstung.com** → resolved to the WordPress site “ThatStung!” (venomlaced.wordpress.com) — rants, About page, Artwork section, Apis Studios teaser.
-- **DeviantArt** `xxburningflagxx` — horror portraits, “3 Faces of Fear”, recent “Mr. Rauckhorst”, etc.
-- **YouTube** `@zezuschrist` — Kyle Johnson (ZomBee), concert footage (Marilyn Manson live, etc.), links back to thatstung.com.
-
-The site deliberately keeps the original voice and aesthetic (dark, sharp, unapologetic) while being fully static and free to host.
+`.nojekyll` is included so GitHub serves the files as plain static HTML.

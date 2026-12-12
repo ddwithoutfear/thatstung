@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music — ThatStung!</title>
+  <meta name="description" content="Discography, tracklists, and bonus tracks by Kyle Johnson / Norman Clature.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">That<span>Stung</span>!</a>
+      <button class="menu-toggle" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">News</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="art.html">Artwork</a></li>
+        <li><a href="writing.html">Writing</a></li>
+        <li><a href="fakenews.html">Fake News</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="liveshows.html">Live Shows</a></li>
+        <li><a href="music.html" class="active">Music</a></li>
+        <li><a href="shop.html">Shop</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">Music</h1>
+    <p class="lead">
+      Discography and tracklists. Full albums live elsewhere — bonus tracks and extras can be hosted or linked here.
+    </p>
+
+    <section class="section">
+      <h2 class="section-title">Discography</h2>
+
+      <!-- Example album block — duplicate and edit for each release -->
+      <article class="album">
+        <h3>Album / EP Title</h3>
+        <div class="year">Year · Format (LP / EP / Single)</div>
+        <ol class="tracklist">
+          <li>Track One</li>
+          <li>Track Two</li>
+          <li>Track Three</li>
+          <li>Track Four</li>
+          <li>Track Five <span class="bonus">Bonus</span></li>
+        </ol>
+        <p class="muted mt-1" style="font-size:0.85rem;">
+          Link to streaming / purchase / bonus download when available.
+        </p>
+      </article>
+
+      <article class="album">
+        <h3>Another Release</h3>
+        <div class="year">Year · Format</div>
+        <ol class="tracklist">
+          <li>Track One</li>
+          <li>Track Two</li>
+          <li>Track Three</li>
+        </ol>
+      </article>
+
+      <article class="album">
+        <h3>Bonus / Exclusive Tracks</h3>
+        <div class="year">Various</div>
+        <ol class="tracklist">
+          <li>Bonus Song Title <span class="bonus">Bonus</span></li>
+          <li>Another Extra <span class="bonus">Bonus</span></li>
+        </ol>
+        <p class="muted mt-1" style="font-size:0.85rem;">
+          Host audio files in an <code>audio/</code> folder or link to external players (Bandcamp, SoundCloud, etc.).
+        </p>
+      </article>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Where to Listen</h2>
+      <p class="muted" style="margin-bottom:1rem;">
+        Add links to your preferred platforms once the releases are live.
+      </p>
+      <div class="social-grid" style="justify-content:flex-start;">
+        <a href="#" target="_blank" rel="noopener">Bandcamp</a>
+        <a href="#" target="_blank" rel="noopener">Spotify</a>
+        <a href="#" target="_blank" rel="noopener">Apple Music</a>
+        <a href="#" target="_blank" rel="noopener">YouTube Music</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="copyright">© Kyle Johnson / Norman Clature — ThatStung!</div>
+      <div class="footer-links">
+        <a href="https://www.youtube.com/@zezuschrist" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.deviantart.com/xxburningflagxx" target="_blank" rel="noopener">DeviantArt</a>
+        <a href="https://www.facebook.com/kingzombee" target="_blank" rel="noopener">Facebook</a>
+        <a href="mailto:kyle@apisstudios.com">Email</a>
+      </div>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
