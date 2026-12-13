@@ -347,17 +347,55 @@ img { max-width: 100%; height: auto; display: block; }
   background: var(--bg-card);
   border: 1px solid var(--border);
   padding: 1.5rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.75rem;
 }
+.album-header {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+}
+.album-art {
+  width: 140px;
+  min-width: 140px;
+  aspect-ratio: 1;
+  background: linear-gradient(145deg, #1a1a1e 0%, #0f0f12 100%);
+  border: 1px solid var(--border);
+  object-fit: cover;
+  display: block;
+}
+.album-art-placeholder {
+  width: 140px;
+  min-width: 140px;
+  aspect-ratio: 1;
+  background: linear-gradient(145deg, #1a1a1e 0%, #0f0f12 100%);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  text-align: center;
+  padding: 0.5rem;
+}
+.album-meta { flex: 1; min-width: 0; }
 .album h3 {
   font-family: var(--font-display);
   font-size: 1.25rem;
   margin-bottom: 0.35rem;
+  line-height: 1.3;
 }
-.album .year { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem; }
+.album .year { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.35rem; }
+.album .label { color: var(--text-muted); font-size: 0.85rem; }
 .tracklist {
   list-style: none;
   counter-reset: track;
+}
+.tracklist.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 1.5rem;
 }
 .tracklist li {
   counter-increment: track;
@@ -366,16 +404,31 @@ img { max-width: 100%; height: auto; display: block; }
   display: flex;
   gap: 0.75rem;
   font-size: 0.95rem;
+  align-items: baseline;
 }
 .tracklist li:last-child { border-bottom: none; }
+.tracklist.two-col li:nth-last-child(2):nth-child(odd) { border-bottom: none; }
 .tracklist li::before {
   content: counter(track, decimal-leading-zero);
   color: var(--text-muted);
   font-family: var(--font-display);
   font-size: 0.85rem;
   min-width: 1.6rem;
+  flex-shrink: 0;
 }
-.tracklist .bonus { color: var(--accent); font-size: 0.8rem; margin-left: auto; }
+.tracklist .bonus {
+  color: var(--accent);
+  font-size: 0.75rem;
+  margin-left: auto;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .album-header { flex-direction: column; }
+  .album-art, .album-art-placeholder { width: 120px; min-width: 120px; }
+  .tracklist.two-col { grid-template-columns: 1fr; }
+}
 
 /* Coming soon */
 .coming-soon {
