@@ -6,6 +6,73 @@
   <title>Writing &amp; Reviews — ThatStung!</title>
   <meta name="description" content="Stories, essays, reviews, screenplays and non-fiction by Norman Clature.">
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Book / work covers (Writing page) */
+    .work {
+      background: var(--bg-card, #1a1a1e);
+      border: 1px solid var(--border, #2a2a2e);
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    .work-header {
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+    }
+    .book-cover {
+      width: 120px;
+      min-width: 120px;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
+      background: #111;
+      border: 1px solid var(--border, #2a2a2e);
+      display: block;
+    }
+    .book-cover-placeholder {
+      width: 120px;
+      min-width: 120px;
+      aspect-ratio: 2 / 3;
+      background: linear-gradient(145deg, #1a1a1e 0%, #0f0f12 100%);
+      border: 1px solid var(--border, #2a2a2e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted, #9a9690);
+      font-family: var(--font-display, "Courier New", monospace);
+      font-size: 0.7rem;
+      text-align: center;
+      padding: 0.5rem;
+      line-height: 1.3;
+    }
+    .work-meta { flex: 1; min-width: 0; }
+    .work-meta h3 {
+      font-family: var(--font-display, "Courier New", monospace);
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+    .work-meta p {
+      color: var(--text, #e8e6e3);
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+    .work-meta .muted {
+      color: var(--text-muted, #9a9690);
+      font-size: 0.85rem;
+      margin-top: 0.75rem;
+    }
+    .works-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+    @media (max-width: 700px) {
+      .works-grid { grid-template-columns: 1fr; }
+      .work-header { flex-direction: column; }
+      .book-cover,
+      .book-cover-placeholder { width: 100px; min-width: 100px; }
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -32,95 +99,160 @@
       Stories, Essays, Screenplays, Reviews, and Non-Fiction by <strong>Norman Clature</strong>.
     </p>
 
+    <!-- ========== ESSAYS ========== -->
     <section class="section">
       <h2 class="section-title">Essays</h2>
-      <div class="card" style="margin-bottom:1.25rem;">
-        <h3>Jesus II: the Resurrection</h3>
-        <p>
-          What would happen if Jesus came back today and saw the state of the World? 
-          This satirical text tackles that question with a skewed view and comedic approach. 
-          Bring your crosses and pieces of silver, because this essay tells you how it is!
-        </p>
-        <p class="muted mt-1" style="font-size:0.85rem;">Full text can be added as a dedicated post page when ready.</p>
-      </div>
+
+      <article class="work">
+        <div class="work-header">
+          <!-- Replace placeholder with: <img class="book-cover" src="img/writing/jesus-ii.jpg" alt="Jesus II cover"> -->
+          <div class="book-cover-placeholder">Book<br>Cover</div>
+          <div class="work-meta">
+            <h3>Jesus II: the Resurrection</h3>
+            <p>
+              What would happen if Jesus came back today and saw the state of the World?
+              This satirical text tackles that question with a skewed view and comedic approach.
+              Bring your crosses and pieces of silver, because this essay tells you how it is!
+            </p>
+            <p class="muted">Full text can be added as a dedicated post page when ready.</p>
+          </div>
+        </div>
+      </article>
     </section>
 
+    <!-- ========== SHORT STORIES ========== -->
     <section class="section">
       <h2 class="section-title">Short Stories</h2>
-      <div class="grid grid-2">
-        <div class="card">
-          <h3>the Breath of Life</h3>
-          <p>
-            They say true love conquers all. But what if true love started it all? 
-            The creation of the Universe is a labor of love in this fantasy where the rules of existence 
-            are the goDs that started it all.
-          </p>
-        </div>
-        <div class="card">
-          <h3>Forever and a Day</h3>
-          <p>
-            Two souls experience life, love and tragedy, always destined to be together. 
-            One must convince the other that nothing is permanent, except their love.
-          </p>
-        </div>
+      <div class="works-grid">
+
+        <article class="work">
+          <div class="work-header">
+            <!-- <img class="book-cover" src="img/writing/breath-of-life.jpg" alt="the Breath of Life cover"> -->
+            <div class="book-cover-placeholder">Book<br>Cover</div>
+            <div class="work-meta">
+              <h3>the Breath of Life</h3>
+              <p>
+                They say true love conquers all. But what if true love started it all?
+                The creation of the Universe is a labor of love in this fantasy where the rules of existence
+                are the goDs that started it all.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="work">
+          <div class="work-header">
+            <!-- <img class="book-cover" src="img/writing/forever-and-a-day.jpg" alt="Forever and a Day cover"> -->
+            <div class="book-cover-placeholder">Book<br>Cover</div>
+            <div class="work-meta">
+              <h3>Forever and a Day</h3>
+              <p>
+                Two souls experience life, love and tragedy, always destined to be together.
+                One must convince the other that nothing is permanent, except their love.
+              </p>
+            </div>
+          </div>
+        </article>
+
       </div>
     </section>
 
+    <!-- ========== SCREENPLAYS ========== -->
     <section class="section">
       <h2 class="section-title">Screenplays</h2>
-      <div class="grid grid-2">
-        <div class="card">
-          <h3>Memphisto</h3>
-          <p>
-            A demon retires from Hell, content to drink beer and listen to Elvis. 
-            But when he witnesses the murder of a young girl’s family, he takes the girl under his wing. 
-            With a combination of a young girl’s compassion and a demon’s otherworldly powers, 
-            an unbreakable bond is formed between two unlikely friends.
-          </p>
-        </div>
-        <div class="card">
-          <h3>a Girl Named Grace</h3>
-          <p>
-            Having grown up under the tutelage of a demon from Hell, Grace Land knew survival better than anybody. 
-            When a serial killer targets her girlfriend, Grace utilizes skills she learned in her childhood 
-            to hunt the killer down.
-          </p>
-        </div>
-        <div class="card">
-          <h3>the Sisters of Grace</h3>
-          <p>
-            A group of nuns moonlight as avenging angels, saving children from the human trafficking trade. 
-            Armed to the teeth, and driven by a legend that few believe possible, the Sisters of Grace 
-            vow to put an end to the suffering of these children, and to the people who profit off them.
-          </p>
-        </div>
+      <div class="works-grid">
+
+        <article class="work">
+          <div class="work-header">
+            <!-- <img class="book-cover" src="img/writing/memphisto.jpg" alt="Memphisto cover"> -->
+            <div class="book-cover-placeholder">Book<br>Cover</div>
+            <div class="work-meta">
+              <h3>Memphisto</h3>
+              <p>
+                A demon retires from Hell, content to drink beer and listen to Elvis.
+                But when he witnesses the murder of a young girl’s family, he takes the girl under his wing.
+                With a combination of a young girl’s compassion and a demon’s otherworldly powers,
+                an unbreakable bond is formed between two unlikely friends.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="work">
+          <div class="work-header">
+            <!-- <img class="book-cover" src="img/writing/girl-named-grace.jpg" alt="a Girl Named Grace cover"> -->
+            <div class="book-cover-placeholder">Book<br>Cover</div>
+            <div class="work-meta">
+              <h3>a Girl Named Grace</h3>
+              <p>
+                Having grown up under the tutelage of a demon from Hell, Grace Land knew survival better than anybody.
+                When a serial killer targets her girlfriend, Grace utilizes skills she learned in her childhood
+                to hunt the killer down.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="work">
+          <div class="work-header">
+            <!-- <img class="book-cover" src="img/writing/sisters-of-grace.jpg" alt="the Sisters of Grace cover"> -->
+            <div class="book-cover-placeholder">Book<br>Cover</div>
+            <div class="work-meta">
+              <h3>the Sisters of Grace</h3>
+              <p>
+                A group of nuns moonlight as avenging angels, saving children from the human trafficking trade.
+                Armed to the teeth, and driven by a legend that few believe possible, the Sisters of Grace
+                vow to put an end to the suffering of these children, and to the people who profit off them.
+              </p>
+            </div>
+          </div>
+        </article>
+
       </div>
     </section>
 
+    <!-- ========== NON-FICTION ========== -->
     <section class="section">
       <h2 class="section-title">Non-Fiction</h2>
-      <div class="card">
-        <h3>the History of Everything</h3>
-        <p>
-          A comprehensive account of 40 years studying religions, philosophy, esoteric writings, 
-          conspiracy theories, physics, and more. From secret societies, to a breakdown of physics 
-          principles &amp; theories; from conspiracies that have been whispered about to the real histories 
-          that they don’t teach you — this book covers all of it.
-        </p>
-      </div>
+
+      <article class="work">
+        <div class="work-header">
+          <!-- <img class="book-cover" src="img/writing/history-of-everything.jpg" alt="the History of Everything cover"> -->
+          <div class="book-cover-placeholder">Book<br>Cover</div>
+          <div class="work-meta">
+            <h3>the History of Everything</h3>
+            <p>
+              A comprehensive account of 40 years studying religions, philosophy, esoteric writings,
+              conspiracy theories, physics, and more. From secret societies, to a breakdown of physics
+              principles &amp; theories; from conspiracies that have been whispered about to the real histories
+              that they don’t teach you — this book covers all of it.
+            </p>
+          </div>
+        </div>
+      </article>
     </section>
 
+    <!-- ========== COMICS / GRAPHIC NOVELS ========== -->
     <section class="section">
-      <h2 class="section-title">Comics/Graphic Novels</h2>
-      <div class="card">
-        <h3>Downside</h3>
-        <p>
-          When people across the world suddenly start to develop super-powers and senses, referred to as "Talents", fantasies and wishes fall apart as 
-          it comes to light that abilities like that dont come without a price. When the government takes notice of this sudden rise of people, and try to regulate them, things get worse fast. 
-        </p>
-      </div>
+      <h2 class="section-title">Comics / Graphic Novels</h2>
+
+      <article class="work">
+        <div class="work-header">
+          <!-- <img class="book-cover" src="img/writing/downside.jpg" alt="Downside cover"> -->
+          <div class="book-cover-placeholder">Book<br>Cover</div>
+          <div class="work-meta">
+            <h3>Downside</h3>
+            <p>
+              When people across the world suddenly start to develop super-powers and senses, referred to as “Talents”,
+              fantasies and wishes fall apart as it comes to light that abilities like that don’t come without a price.
+              When the government takes notice of this sudden rise of people, and try to regulate them, things get worse fast.
+            </p>
+          </div>
+        </div>
+      </article>
     </section>
 
+    <!-- ========== REVIEWS ========== -->
     <section class="section">
       <h2 class="section-title">Reviews</h2>
       <p class="muted">
