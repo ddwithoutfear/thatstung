@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Archive — ThatStung!</title>
+  <meta name="description" content="Full archive of posts from ThatStung!">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Archive-specific helpers (works even if main CSS is slightly different) */
+    .archive-status {
+      color: var(--text-muted, #9a9690);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+    .archive-status.error { color: #e84a5f; }
+    .archive-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .archive-list li {
+      border-bottom: 1px solid var(--border, #2a2a2e);
+      padding: 1rem 0;
+    }
+    .archive-list li:last-child { border-bottom: none; }
+    .archive-list a {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text, #e8e6e3);
+      text-decoration: none;
+    }
+    .archive-list a:hover { color: var(--accent, #c41e3a); }
+    .archive-list .file-meta {
+      display: block;
+      margin-top: 0.25rem;
+      font-size: 0.85rem;
+      color: var(--text-muted, #9a9690);
+    }
+    .archive-empty {
+      padding: 2rem 0;
+      color: var(--text-muted, #9a9690);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">That<span>Stung</span>!</a>
+      <button class="menu-toggle" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">News</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="art.html">Artwork</a></li>
+        <li><a href="writing.html">Writing</a></li>
+        <li><a href="fakenews.html">Fake News</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="liveshows.html">Live Shows</a></li>
+        <li><a href="music.html">Music</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="archive.html" class="active">Archive</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">Archive</h1>
+    <p class="lead">Every post in the <code>posts/</code> folder, pulled live from the repo.</p>
+
+    <p id="status" class="archive-status">Loading posts…</p>
+    <ul id="archive-list" class="archive-list" hidden></ul>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="copyright">© Kyle Johnson / Norman Clature — ThatStung!</div>
+      <div class="footer-links">
+        <a href="https://www.youtube.com/@zezuschrist" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.deviantart.com/xxburningflagxx" target="_blank" rel="noopener">DeviantArt</a>
+        <a href="https://www.facebook.com/kingzombee" target="_blank" rel="noopener">Facebook</a>
+        <a href="mailto:kyle@apisstudios.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      // --- Configure these if your repo or folder name changes ---
+      var OWNER = 'ddwithoutfear';
+      var REPO  = 'thatstung';
+      var PATH  = 'posts';          // folder to list
+      // -----------------------------------------------------------
+
+      var statusEl = document.getElementById('status');
+      var listEl   = document.getElementById('archive-list');
+
+      function titleFromFilename(name) {
+        // new-content.html → New Content
+        return name
+          .replace(/\.html?$/i, '')
+          .replace(/[-_]+/g, ' ')
+          .replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+      }
+
+      function formatBytes(n) {
+        if (n < 1024) return n + ' B';
+        if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+        return (n / (1024 * 1024)).toFixed(1) + ' MB';
+      }
+
+      fetch('https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/' + PATH)
+        .then(function (res) {
+          if (res.status === 404) {
+            throw new Error('Folder not found. Make sure a public \"posts\" folder exists in the repo.');
+          }
+          if (res.status === 403) {
+            throw new Error('GitHub rate limit hit. Try again in a little while.');
+          }
+          if (!res.ok) {
+            throw new Error('GitHub API error (' + res.status + ').');
+          }
+          return res.json();
+        })
+        .then(function (data) {
+          if (!Array.isArray(data)) {
+            throw new Error('Unexpected response from GitHub.');
+          }
+
+          // Only HTML files (ignore .md, images, etc. unless you want them)
+          var posts = data.filter(function (item) {
+            return item.type === 'file' && /\.html?$/i.test(item.name);
+          });
+
+          // Sort A–Z by filename (change to reverse() if you want newest-looking names first)
+          posts.sort(function (a, b) {
+            return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
+          });
+
+          if (posts.length === 0) {
+            statusEl.textContent = 'No HTML posts found in the posts/ folder yet.';
+            statusEl.classList.add('archive-empty');
+            return;
+          }
+
+          statusEl.textContent = posts.length + ' post' + (posts.length === 1 ? '' : 's') + ' found.';
+          listEl.hidden = false;
+
+          posts.forEach(function (item) {
+            var li = document.createElement('li');
+
+            var a = document.createElement('a');
+            // item.path is e.g. "posts/new-content.html"
+            a.href = item.path;
+            a.textContent = titleFromFilename(item.name);
+
+            var meta = document.createElement('span');
+            meta.className = 'file-meta';
+            meta.textContent = item.name + (item.size ? ' · ' + formatBytes(item.size) : '');
+
+            li.appendChild(a);
+            li.appendChild(meta);
+            listEl.appendChild(li);
+          });
+        })
+        .catch(function (err) {
+          statusEl.textContent = err.message || 'Could not load archive.';
+          statusEl.classList.add('error');
+          console.error(err);
+        });
+    })();
+  </script>
+</body>
+</html>
