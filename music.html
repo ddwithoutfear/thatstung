@@ -30,14 +30,18 @@
     <h1 class="page-title">Music</h1>
     <p class="lead">releases.</p>
 
+    <!-- Shared audio player -->
+    <div style="margin: 1.5rem 0 2rem;">
+      <audio id="player" controls preload="metadata" style="width: 100%; max-width: 480px;"></audio>
+    </div>
+
     <section class="section">
       <h2 class="section-title">Discography</h2>
 
       <!-- ========== 4UD10PH1L3: N3V3RW45 (Demo) ========== -->
       <article class="album">
         <div class="album-header">
-          <!-- Replace placeholder with: <img class="album-art" src="img/music/n3v3rw45.jpg" alt="N3V3RW45 cover"> -->
-          <img class="album-art" src="music/art/n3v3rw45demo.png" alt="N3V3RW45 cover"></div>
+          <img class="album-art" src="music/art/n3v3rw45demo.png" alt="N3V3RW45 cover">
           <div class="album-meta">
             <h3>4UD10PH1L3: <b>N3V3RW45 (Demo)</b></h3>
             <div class="year">2026 · LP</div>
@@ -65,8 +69,7 @@
       <!-- ========== Stitches in the Void ========== -->
       <article class="album">
         <div class="album-header">
-          <!-- eReplace placeholder with: <img class="album-art" src="img/music/stitches.jpg" alt="Stitches in the Void cover"> -->
-          <img class="album-art" src="music/art/sv2 (2).jpeg" alt="Stitches in the Void"></div>
+          <img class="album-art" src="music/art/sv2 (2).jpeg" alt="Stitches in the Void">
           <div class="album-meta">
             <h3>4UD10PH1L3 — Stitches in the Void</h3>
             <div class="year">2026 · LP</div>
@@ -81,13 +84,10 @@
         </ol>
       </article>
 
-
-      
       <!-- ========== Bird Brained ========== -->
       <article class="album">
         <div class="album-header">
-          <!-- eReplace placeholder with: <img class="album-art" src="img/music/stitches.jpg" alt="Stitches in the Void cover"> -->
-          <img class="album-art" src="music/art/bb.jpeg" alt="BirdBrained"></div>
+          <img class="album-art" src="music/art/bb.jpeg" alt="BirdBrained">
           <div class="album-meta">
             <h3>Grey Goose - Bird Brained</h3>
             <div class="year">2026 · LP</div>
@@ -101,10 +101,10 @@
           <li>Different Masks</li>
         </ol>
       </article>
+
       <!-- ========== Etc. / Grey Goose ========== -->
       <article class="album">
         <div class="album-header">
-          <!-- Replace placeholder with: <img class="album-art" src="img/music/grey-goose.jpg" alt="Grey Goose cover"> -->
           <div class="album-art-placeholder"></div>
           <div class="album-meta">
             <h3>Etc.</h3>
@@ -115,13 +115,9 @@
           <li>Porch Honkey</li>
           <li>Porch Honkey Chronicles</li>
         </ol>
-      </article>s
+      </article>
     </section>
 
-
-    
-
-  </section>
     <section class="section">
       <h2 class="section-title">Where to Listen</h2>
       <p class="muted" style="margin-bottom:1rem;">Streaming Services:</p>
@@ -145,6 +141,34 @@
       </div>
     </div>
   </footer>
+
   <script src="js/main.js"></script>
+
+  <!-- Music player script -->
+  <script>
+    const player = document.getElementById('player');
+    const tracks = document.querySelectorAll('.track');
+
+    tracks.forEach(track => {
+      track.addEventListener('click', function(e) {
+        e.preventDefault();
+
+        // Remove highlight from previous track
+        tracks.forEach(t => t.classList.remove('playing'));
+
+        // Highlight the one that was just clicked
+        this.classList.add('playing');
+
+        // Load and play
+        player.src = this.href;
+        player.play();
+      });
+    });
+
+    // Clear highlight when song ends
+    player.addEventListener('ended', () => {
+      tracks.forEach(t => t.classList.remove('playing'));
+    });
+  </script>
 </body>
 </html>
