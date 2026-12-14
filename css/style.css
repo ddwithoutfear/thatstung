@@ -492,3 +492,19 @@ img { max-width: 100%; height: auto; display: block; }
   .nav-links.open { display: flex; }
   .nav-inner { flex-wrap: wrap; }
 }
+
+/* Music player track links */
+.tracklist a.track {
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.tracklist a.track:hover {
+  color: #ff3333; /* red on hover */
+}
+
+.tracklist a.track.playing {
+  color: #ff3333;
+  font-weight: 600;
+}
