@@ -72,6 +72,42 @@
       .book-cover,
       .book-cover-placeholder { width: 100px; min-width: 100px; }
     }
+
+    .comic-covers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+    .comic-cover {
+      width: 90px;
+      min-width: 90px;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
+      background: #111;
+      border: 1px solid var(--border, #2a2a2e);
+      display: block;
+    }
+    .comic-cover-placeholder {
+      width: 90px;
+      min-width: 90px;
+      aspect-ratio: 2 / 3;
+      background: linear-gradient(145deg, #1a1a1e 0%, #0f0f12 100%);
+      border: 1px solid var(--border, #2a2a2e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted, #9a9690);
+      font-family: var(--font-display, "Courier New", monospace);
+      font-size: 0.85rem;
+    }
+    @media (max-width: 700px) {
+      .comic-cover,
+      .comic-cover-placeholder {
+        width: 70px;
+        min-width: 70px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -237,17 +273,27 @@
       <h2 class="section-title">Comics / Graphic Novels</h2>
 
       <article class="work">
-        <div class="work-header">
-          <!-- <img class="book-cover" src="img/writing/downside.jpg" alt="Downside cover"> -->
-          <div class="book-cover-placeholder">Book<br>Cover</div>
-          <div class="work-meta">
-            <h3>Downside</h3>
-            <p>
-              When people across the world suddenly start to develop super-powers and senses, referred to as “Talents”,
-              fantasies and wishes fall apart as it comes to light that abilities like that don’t come without a price.
-              When the government takes notice of this sudden rise of people, and try to regulate them, things get worse fast.
-            </p>
-          </div>
+        <div class="work-meta" style="margin-bottom:1.25rem;">
+          <h3>Downside</h3>
+          <p>
+            When people across the world suddenly start to develop super-powers and senses, referred to as “Talents”,
+            fantasies and wishes fall apart as it comes to light that abilities like that don’t come without a price.
+            When the government takes notice of this sudden rise of people, and try to regulate them, things get worse fast.
+          </p>
+        </div>
+
+        <!-- 7 covers in a horizontal row under the description -->
+        <div class="comic-covers">
+          <!-- Replace any placeholder with:
+               <img class="comic-cover" src="writing/covers/downside-01.png" alt="Downside cover 1">
+          -->
+          <div class="comic-cover-placeholder">1</div>
+          <div class="comic-cover-placeholder">2</div>
+          <div class="comic-cover-placeholder">3</div>
+          <div class="comic-cover-placeholder">4</div>
+          <div class="comic-cover-placeholder">5</div>
+          <div class="comic-cover-placeholder">6</div>
+          <div class="comic-cover-placeholder">7</div>
         </div>
       </article>
     </section>
