@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <style>
+  .gh-slideshow {
+    position: relative;
+    max-width: 800px;
+    height: 450px;
+    margin: 20px auto;
+    background: #111;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+  }
+
+  .gh-slideshow img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .gh-slide-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    border: none;
+    padding: 14px 18px;
+    font-size: 20px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background 0.2s;
+  }
+
+  .gh-slide-btn:hover {
+    background: rgba(0, 0, 0, 0.85);
+  }
+
+  .gh-prev { left: 12px; }
+  .gh-next { right: 12px; }
+
+  .gh-counter {
+    position: absolute;
+    bottom: 12px;
+    right: 16px;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-family: sans-serif;
+    font-size: 13px;
+  }
+
+  .gh-status {
+    color: #ccc;
+    font-family: sans-serif;
+  }
+  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>It's Me</title>
+  <meta name="description" content="Gallery of Kyle Johnson / Norman Clature Images.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">That<span>Stung</span>!</a>
+      <button class="menu-toggle" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">News</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="art.html">Artwork</a></li>
+        <li><a href="writing.html">Writing</a></li>
+        <li><a href="fakenews.html">Fake News</a></li>
+        <li><a href="events.html" class="active">Events</a></li>
+        <li><a href="liveshows.html">Live Shows</a></li>
+        <li><a href="music.html">Music</a></li>
+        <li><a href="shop.html">Shop</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title"></h1>
+    <p class="lead">
+      <b>Hey ... </b>
+    </p>
+
+    <section class="section">
+      <h2 class="section-title">It's Me</b></h2>
+      <p class="muted mb-2">
+        Scroll to View.
+      </p>
+
+      <div class="gallery">
+        <article class="gallery-item">
+          <div class="gh-slideshow" id="gh-slideshow">
+  <span class="gh-status" id="gh-status">Loading slideshow...</span>
+  <img id="gh-slide-img" src="" alt="Slideshow image" style="display: none;" />
+  <button class="gh-slide-btn gh-prev" id="gh-prev" aria-label="Previous">&#10094;</button>
+  <button class="gh-slide-btn gh-next" id="gh-next" aria-label="Next">&#10095;</button>
+  <div class="gh-counter" id="gh-counter"></div>
+</div>
+          <div class="caption">
+            <strong></strong>
+            <span>MHP • SJP • EGW • RP</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="copyright">© Kyle Johnson / Norman Clature — ThatStung!</div>
+      <div class="footer-links">
+        <a href="https://www.youtube.com/@zezuschrist" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.deviantart.com/xxburningflagxx" target="_blank" rel="noopener">DeviantArt</a>
+        <a href="https://www.facebook.com/kingzombee" target="_blank" rel="noopener">Facebook</a>
+        <a href="mailto:kyle@apisstudios.com">Email</a>
+      </div>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+  <script>
+  (function () {
+    // --- CONFIGURATION ---
+    const username = 'ddwithoutfear';
+    const repo = 'thatstung';
+    const folderPath = 'img/kj'; // Exact path in your repo (no leading slash)
+    const autoPlayMs = 4000; // Set to 0 to disable auto-advance
+    // ---------------------
+
+    let images = [];
+    let currentIndex = 0;
+    let timer = null;
+
+    const imgEl = document.getElementById('gh-slide-img');
+    const statusEl = document.getElementById('gh-status');
+    const counterEl = document.getElementById('gh-counter');
+    const containerEl = document.getElementById('gh-slideshow');
+
+    function showSlide(index) {
+      if (!images.length) return;
+      currentIndex = (index + images.length) % images.length;
+      imgEl.src = images[currentIndex].url;
+      imgEl.alt = images[currentIndex].name;
+      counterEl.textContent = `${currentIndex + 1} / ${images.length}`;
+    }
+
+    function nextSlide() { showSlide(currentIndex + 1); }
+    function prevSlide() { showSlide(currentIndex - 1); }
+
+    function startAutoPlay() {
+      if (autoPlayMs > 0 && images.length > 1) {
+        stopAutoPlay();
+        timer = setInterval(nextSlide, autoPlayMs);
+      }
+    }
+
+    function stopAutoPlay() {
+      if (timer) clearInterval(timer);
+    }
+
+    document.getElementById('gh-next').addEventListener('click', () => {
+      nextSlide();
+      startAutoPlay();
+    });
+
+    document.getElementById('gh-prev').addEventListener('click', () => {
+      prevSlide();
+      startAutoPlay();
+    });
+
+    // Pause auto-play while hovering over the slideshow
+    containerEl.addEventListener('mouseenter', stopAutoPlay);
+    containerEl.addEventListener('mouseleave', startAutoPlay);
+
+    // Fetch folder contents from GitHub
+    fetch(`https://api.github.com/repos/${username}/${repo}/contents/${folderPath}`)
+      .then(res => {
+        if (!res.ok) throw new Error(`GitHub API error: ${res.status}`);
+        return res.json();
+      })
+      .then(files => {
+        images = files
+          .filter(file => file.type === 'file' && /\.(jpe?g|png|gif|webp)$/i.test(file.name))
+          .map(file => ({ name: file.name, url: file.download_url }));
+
+        if (!images.length) {
+          statusEl.textContent = 'No images found in folder.';
+          return;
+        }
+
+        statusEl.style.display = 'none';
+        imgEl.style.display = 'block';
+        showSlide(0);
+        startAutoPlay();
+      })
+      .catch(err => {
+        console.error(err);
+        statusEl.textContent = 'Could not load images. Check repo visibility and folder path.';
+      });
+  })();
+  </script>
+</body>
+</html>
